@@ -1,0 +1,23 @@
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dependency/build outputs for common downstream stacks
+node_modules/
+dist/
+build/
+.next/
+.venv/
+__pycache__/
+target/
+
+# Agent scratch output
+.codex/
+.claude/settings.local.json

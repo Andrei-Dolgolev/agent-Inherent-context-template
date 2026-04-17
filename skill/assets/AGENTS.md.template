@@ -1,0 +1,106 @@
+# AGENTS.md
+
+> This file is the repo's canonical instruction file for AI coding agents. Keep it under ~150 lines. If you're about to add framework basics or style guidance, stop — put it in a linter, a runbook, or a reference doc. This file is for the non-obvious invariants only.
+
+## Project purpose
+
+<!--
+One paragraph. What is this system for? Who uses it? What are the major components?
+Example:
+  Invoice processing platform. A React admin dashboard (`apps/web`) calls a Node API
+  (`apps/api`) that persists to Postgres. Background jobs run in `apps/worker`.
+  Customers reach us via a partner embed (`apps/embed`).
+-->
+
+## Hard invariants
+
+<!--
+Non-negotiable rules. Each rule gets a concrete failure example so the agent
+knows what the violation actually looks like.
+
+- <Rule>. Failure example: <concrete misstep>.
+- <Rule>. Failure example: <concrete misstep>.
+- <Rule>. Failure example: <concrete misstep>.
+-->
+
+## Architecture map
+
+<!--
+A tree with one line of ownership per directory. The goal is for a fresh agent
+to orient in seconds.
+
+apps/
+  web/     → <description>
+  api/     → <description>
+packages/
+  models/  → <description>
+  ...
+-->
+
+## Setup commands
+
+<!--
+Exact commands, assuming a fresh clone. Keep to the minimum required to reach
+a runnable state.
+
+<package-manager> install
+<db-setup-command>
+<env-bootstrap-command>
+-->
+
+## Verification
+
+<!--
+The single command that defines "done" for this repo. Prefer a single script
+so agents don't guess which test subset to run.
+
+scripts/verify.sh        # or verify.ps1 on Windows-first repos
+-->
+
+## Memory
+
+Read `MEMORY.md` at session start. Update it only for durable, non-obvious corrections — things a competent agent would get wrong tomorrow without the entry. Don't add framework facts or style opinions.
+
+## Working state
+
+Write `WORKING.md` before context compaction, long pauses, or handoff. Overwrite it freely — it's a scratch pad, not a log. Use the heartbeat cycle described in `docs/runbooks/memory.md` (if present) to distill important items from `WORKING.md` into dated entries in `MEMORY.md`.
+
+## Structural locks
+
+<!--
+Path → required checkpoint. Each lock should be backed by an enforcement script
+in scripts/ (CI blocks the merge if the check fails). Prose is advisory;
+scripts are policy.
+
+- `<path-glob>` → <required artifact>. Enforced by `scripts/<name>.sh`.
+- `<path-glob>` → <required artifact>. Enforced by `scripts/<name>.sh`.
+
+Examples:
+- `services/api/**` → update `tasks/todo.md` before implementation.
+  Enforced by `scripts/check-todo-updated.sh`.
+- `packages/models/**` → update `docs/architecture/data-contracts.md`.
+  Enforced by `scripts/check-contracts-updated.sh`.
+- `deploy/**` → run `scripts/check-deploy-policy.sh`.
+-->
+
+## Subagents
+
+<!--
+Optional. If the repo uses specialist role files, point at them here.
+
+Role files live in `.github/agents/` (or wherever your tool expects them) and
+restrict tools and path scope:
+
+- `security-reviewer.agent.md` → read-only review of diffs; no file edits.
+- `researcher.agent.md` → web + repo search; reports findings, no edits.
+-->
+
+## Out of scope
+
+<!--
+Optional but useful. Things agents should NOT attempt here.
+
+- Do not regenerate lockfiles as part of feature work.
+- Do not touch `legacy/` — it's read-only and scheduled for removal.
+- Do not edit `vendor/` — vendored dependencies, managed by `scripts/vendor-update.sh`.
+-->
