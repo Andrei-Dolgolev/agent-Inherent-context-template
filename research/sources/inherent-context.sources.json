@@ -1,0 +1,42 @@
+{
+  "topic": "inherent-context",
+  "notebook_title": "Inherent Context Repo Research",
+  "sources": [
+    {
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "type": "paper",
+      "why": "Grounds the idea that software-engineering agents need purpose-built interfaces and environment affordances."
+    },
+    {
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "type": "paper",
+      "why": "Frames real repository work as issue resolution with tests, patches, and concrete verification."
+    },
+    {
+      "title": "RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems",
+      "url": "https://arxiv.org/abs/2306.03091",
+      "type": "paper",
+      "why": "Focuses on repository-level context, which is the core pressure this template tries to make more explicit."
+    },
+    {
+      "title": "Aider Repository Map",
+      "url": "https://aider.chat/docs/repomap.html",
+      "type": "official docs",
+      "why": "Documents a practical approach to compressing repository structure into useful agent context."
+    },
+    {
+      "title": "NotebookLM Enterprise API: Create and manage notebooks",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks",
+      "type": "official docs",
+      "why": "Identifies the future API path for replacing manual NotebookLM source setup."
+    },
+    {
+      "title": "NotebookLM Enterprise API: Add and manage data sources",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks-sources",
+      "type": "official docs",
+      "why": "Shows which source types can be automated when the project moves beyond the local MCP workflow."
+    }
+  ]
+}

@@ -36,6 +36,7 @@ say "typecheck"
 
 # 4. Tests.
 say "test"
+python3 -m unittest tests/test_research_update.py
 # pnpm run test
 # pytest -q
 # go test ./...

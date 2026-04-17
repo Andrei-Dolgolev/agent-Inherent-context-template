@@ -16,6 +16,7 @@ build/
 .next/
 .venv/
 __pycache__/
+*.py[cod]
 target/
 
 # Agent scratch output
